@@ -5,7 +5,7 @@ import { nanoid } from "nanoid";
 
 function getReportExpiryDate() {
     return new Date(
-        Date.now() + 30 * 24 * 60 * 60 * 1000
+        Date.now() + 5 * 24 * 60 * 60 * 1000
     );
 }
 

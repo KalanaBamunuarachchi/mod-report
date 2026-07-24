@@ -26,3 +26,5 @@ export const createReportSchema = z.object({
 
     logContent: z.string().min(1),
 });
+
+export type CreateReportInput = z.infer<typeof createReportSchema>
