@@ -3,6 +3,7 @@ import { createReportSchema } from "@/lib/validations/report";
 import { flattenError } from "zod/v4/core";
 import { nanoid } from "nanoid";
 
+
 function getReportExpiryDate() {
     return new Date(
         Date.now() + 5 * 24 * 60 * 60 * 1000
@@ -67,14 +68,14 @@ export async function POST(request: Request) {
         );
 
     } catch (error) {
-        console.error(error);
+        console.error("Create report error:", error);
 
         return Response.json(
             {
-                message: "Failed to create report"
+                message: error instanceof Error ? error.message : "Failed to create report",
             },
             {
-                status: 500
+                status: 500,
             }
         );
     }

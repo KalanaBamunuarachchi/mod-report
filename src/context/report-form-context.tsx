@@ -1,13 +1,7 @@
 "use client";
 
-import {
-    createContext,
-    useCallback,
-    useContext,
-    useMemo,
-    useState,
-    type ReactNode,
-} from "react";
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode, } from "react";
+import { toast } from "react-toastify";
 
 import type { ReportForm } from "@/types/form";
 
@@ -92,6 +86,7 @@ export function ReportFormProvider({
             const data = await response.json();
 
             if (!response.ok) {
+                toast.error(data.message ?? "Failed to create report.");
                 console.error(data);
                 return;
             }
@@ -99,10 +94,12 @@ export function ReportFormProvider({
             const fullUrl = new URL(data.url, window.location.origin).toString();
 
             setGeneratedUrl(fullUrl);
-            
+            toast.success("Report created successfully.");
+
             setCopied(false);
         } catch (error) {
             console.error(error);
+            toast.error("Something went wrong. Please try again.");
         } finally {
             setIsSubmitting(false);
         }
@@ -112,6 +109,8 @@ export function ReportFormProvider({
         if (!generatedUrl) return;
 
         await navigator.clipboard.writeText(generatedUrl);
+
+        toast.success("Link copied to clipboard.");
 
         setCopied(true);
 
