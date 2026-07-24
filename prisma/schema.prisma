@@ -1,0 +1,43 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Report {
+  id               String  @id
+  modName          String
+  modVersion       String
+  modLoader        String
+  loaderVersion    String?
+  minecraftVersion String
+  modList          String?
+
+  operatingSystem String
+  javaVersion     String?
+  ram             String?
+
+  occursOn OccursOn
+  issueTitle  String
+  description String
+
+  logContent String
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}
+
+enum OccursOn {
+    SINGLEPLAYER
+    SERVER
+    BOTH
+  }
