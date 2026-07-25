@@ -28,7 +28,7 @@ ModernFix`,
 
     operatingSystem: "Windows 11",
     javaVersion: "Java 21",
-    ram: "8 GB",
+    ram: 8,
 
     occursOn: OccursOn.SINGLEPLAYER,
 
@@ -61,7 +61,7 @@ at net.minecraft.client.MinecraftClient.tick(MinecraftClient.java:1234)
 
     operatingSystem: "Windows 10",
     javaVersion: "Java 17",
-    ram: "12 GB",
+    ram: 12,
 
     occursOn: OccursOn.SERVER,
 
