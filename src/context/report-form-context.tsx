@@ -2,8 +2,7 @@
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode, } from "react";
 import { toast } from "react-toastify";
-
-import type { ReportForm } from "@/types/form";
+import type { SelectOption, ReportForm } from "@/types/form";
 
 type ReportFormContextType = {
     form: ReportForm;
@@ -17,7 +16,13 @@ type ReportFormContextType = {
 
     submitReport: () => Promise<void>;
     copyLink: () => Promise<void>;
+
+    minecraftVersions: SelectOption[];
+    javaVersions: SelectOption[];
+    errors: Partial<Record<keyof ReportForm, string>>;
 };
+
+
 
 const initialForm: ReportForm = {
     modName: "",
@@ -45,21 +50,31 @@ const ReportFormContext = createContext<ReportFormContextType | undefined>(
 
 type ReportFormProviderProps = {
     children: ReactNode;
+    minecraftVersions: SelectOption[];
+    javaVersions: SelectOption[];
 };
 
 export function ReportFormProvider({
     children,
+    minecraftVersions,
+    javaVersions,
 }: Readonly<ReportFormProviderProps>) {
     const [form, setForm] = useState<ReportForm>(initialForm);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [generatedUrl, setGeneratedUrl] = useState<string | null>(null);
     const [copied, setCopied] = useState(false);
+    const [errors, setErrors] = useState<Partial<Record<keyof ReportForm, string>>>({});
 
     const updateField = useCallback(
         (name: keyof ReportForm, value: string) => {
             setForm((prev) => ({
                 ...prev,
                 [name]: value,
+            }));
+
+            setErrors((prev) => ({
+                ...prev,
+                [name]: undefined,
             }));
         },
         []
@@ -73,6 +88,7 @@ export function ReportFormProvider({
 
     const submitReport = useCallback(async () => {
         setIsSubmitting(true);
+        setErrors({});
 
         try {
             const response = await fetch("/api/reports", {
@@ -86,8 +102,22 @@ export function ReportFormProvider({
             const data = await response.json();
 
             if (!response.ok) {
+                if (response.status === 400 && data.errors?.fieldErrors) {
+                    const fieldErrors = Object.fromEntries(
+                        Object.entries(data.errors.fieldErrors).map(
+                            ([key, value]) => [
+                                key,
+                                Array.isArray(value) ? value[0] : "",
+                            ]
+                        )
+                    );
+
+                    setErrors(fieldErrors);
+
+                    return;
+                }
+
                 toast.error(data.message ?? "Failed to create report.");
-                console.error(data);
                 return;
             }
 
@@ -129,6 +159,10 @@ export function ReportFormProvider({
             copied,
             submitReport,
             copyLink,
+
+            minecraftVersions,
+            javaVersions,
+            errors,
         }),
         [
             form,
@@ -139,6 +173,11 @@ export function ReportFormProvider({
             copied,
             submitReport,
             copyLink,
+
+            minecraftVersions,
+            javaVersions,
+
+            errors,
         ]
     );
 

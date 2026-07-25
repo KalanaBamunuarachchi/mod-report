@@ -24,3 +24,8 @@ export interface ReportForm {
 
     logContent: string;
 }
+
+export type SelectOption = {
+    label: string;
+    value: string;
+};

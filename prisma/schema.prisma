@@ -23,7 +23,7 @@ model Report {
 
   operatingSystem String
   javaVersion     String?
-  ram             String?
+  ram             Int?
 
   occursOn OccursOn
   issueTitle  String

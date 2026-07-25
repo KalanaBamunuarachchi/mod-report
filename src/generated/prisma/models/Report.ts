@@ -20,8 +20,18 @@ export type ReportModel = runtime.Types.Result.DefaultSelection<Prisma.$ReportPa
 
 export type AggregateReport = {
   _count: ReportCountAggregateOutputType | null
+  _avg: ReportAvgAggregateOutputType | null
+  _sum: ReportSumAggregateOutputType | null
   _min: ReportMinAggregateOutputType | null
   _max: ReportMaxAggregateOutputType | null
+}
+
+export type ReportAvgAggregateOutputType = {
+  ram: number | null
+}
+
+export type ReportSumAggregateOutputType = {
+  ram: number | null
 }
 
 export type ReportMinAggregateOutputType = {
@@ -34,7 +44,7 @@ export type ReportMinAggregateOutputType = {
   modList: string | null
   operatingSystem: string | null
   javaVersion: string | null
-  ram: string | null
+  ram: number | null
   occursOn: $Enums.OccursOn | null
   issueTitle: string | null
   description: string | null
@@ -53,7 +63,7 @@ export type ReportMaxAggregateOutputType = {
   modList: string | null
   operatingSystem: string | null
   javaVersion: string | null
-  ram: string | null
+  ram: number | null
   occursOn: $Enums.OccursOn | null
   issueTitle: string | null
   description: string | null
@@ -82,6 +92,14 @@ export type ReportCountAggregateOutputType = {
   _all: number
 }
 
+
+export type ReportAvgAggregateInputType = {
+  ram?: true
+}
+
+export type ReportSumAggregateInputType = {
+  ram?: true
+}
 
 export type ReportMinAggregateInputType = {
   id?: true
@@ -179,6 +197,18 @@ export type ReportAggregateArgs<ExtArgs extends runtime.Types.Extensions.Interna
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: ReportAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: ReportSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: ReportMinAggregateInputType
@@ -209,6 +239,8 @@ export type ReportGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   _count?: ReportCountAggregateInputType | true
+  _avg?: ReportAvgAggregateInputType
+  _sum?: ReportSumAggregateInputType
   _min?: ReportMinAggregateInputType
   _max?: ReportMaxAggregateInputType
 }
@@ -223,7 +255,7 @@ export type ReportGroupByOutputType = {
   modList: string | null
   operatingSystem: string
   javaVersion: string | null
-  ram: string | null
+  ram: number | null
   occursOn: $Enums.OccursOn
   issueTitle: string
   description: string
@@ -231,6 +263,8 @@ export type ReportGroupByOutputType = {
   createdAt: Date
   expiresAt: Date
   _count: ReportCountAggregateOutputType | null
+  _avg: ReportAvgAggregateOutputType | null
+  _sum: ReportSumAggregateOutputType | null
   _min: ReportMinAggregateOutputType | null
   _max: ReportMaxAggregateOutputType | null
 }
@@ -263,7 +297,7 @@ export type ReportWhereInput = {
   modList?: Prisma.StringNullableFilter<"Report"> | string | null
   operatingSystem?: Prisma.StringFilter<"Report"> | string
   javaVersion?: Prisma.StringNullableFilter<"Report"> | string | null
-  ram?: Prisma.StringNullableFilter<"Report"> | string | null
+  ram?: Prisma.IntNullableFilter<"Report"> | number | null
   occursOn?: Prisma.EnumOccursOnFilter<"Report"> | $Enums.OccursOn
   issueTitle?: Prisma.StringFilter<"Report"> | string
   description?: Prisma.StringFilter<"Report"> | string
@@ -304,7 +338,7 @@ export type ReportWhereUniqueInput = Prisma.AtLeast<{
   modList?: Prisma.StringNullableFilter<"Report"> | string | null
   operatingSystem?: Prisma.StringFilter<"Report"> | string
   javaVersion?: Prisma.StringNullableFilter<"Report"> | string | null
-  ram?: Prisma.StringNullableFilter<"Report"> | string | null
+  ram?: Prisma.IntNullableFilter<"Report"> | number | null
   occursOn?: Prisma.EnumOccursOnFilter<"Report"> | $Enums.OccursOn
   issueTitle?: Prisma.StringFilter<"Report"> | string
   description?: Prisma.StringFilter<"Report"> | string
@@ -331,8 +365,10 @@ export type ReportOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   _count?: Prisma.ReportCountOrderByAggregateInput
+  _avg?: Prisma.ReportAvgOrderByAggregateInput
   _max?: Prisma.ReportMaxOrderByAggregateInput
   _min?: Prisma.ReportMinOrderByAggregateInput
+  _sum?: Prisma.ReportSumOrderByAggregateInput
 }
 
 export type ReportScalarWhereWithAggregatesInput = {
@@ -348,7 +384,7 @@ export type ReportScalarWhereWithAggregatesInput = {
   modList?: Prisma.StringNullableWithAggregatesFilter<"Report"> | string | null
   operatingSystem?: Prisma.StringWithAggregatesFilter<"Report"> | string
   javaVersion?: Prisma.StringNullableWithAggregatesFilter<"Report"> | string | null
-  ram?: Prisma.StringNullableWithAggregatesFilter<"Report"> | string | null
+  ram?: Prisma.IntNullableWithAggregatesFilter<"Report"> | number | null
   occursOn?: Prisma.EnumOccursOnWithAggregatesFilter<"Report"> | $Enums.OccursOn
   issueTitle?: Prisma.StringWithAggregatesFilter<"Report"> | string
   description?: Prisma.StringWithAggregatesFilter<"Report"> | string
@@ -367,7 +403,7 @@ export type ReportCreateInput = {
   modList?: string | null
   operatingSystem: string
   javaVersion?: string | null
-  ram?: string | null
+  ram?: number | null
   occursOn: $Enums.OccursOn
   issueTitle: string
   description: string
@@ -386,7 +422,7 @@ export type ReportUncheckedCreateInput = {
   modList?: string | null
   operatingSystem: string
   javaVersion?: string | null
-  ram?: string | null
+  ram?: number | null
   occursOn: $Enums.OccursOn
   issueTitle: string
   description: string
@@ -405,7 +441,7 @@ export type ReportUpdateInput = {
   modList?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   operatingSystem?: Prisma.StringFieldUpdateOperationsInput | string
   javaVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  ram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ram?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   occursOn?: Prisma.EnumOccursOnFieldUpdateOperationsInput | $Enums.OccursOn
   issueTitle?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
@@ -424,7 +460,7 @@ export type ReportUncheckedUpdateInput = {
   modList?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   operatingSystem?: Prisma.StringFieldUpdateOperationsInput | string
   javaVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  ram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ram?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   occursOn?: Prisma.EnumOccursOnFieldUpdateOperationsInput | $Enums.OccursOn
   issueTitle?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
@@ -443,7 +479,7 @@ export type ReportCreateManyInput = {
   modList?: string | null
   operatingSystem: string
   javaVersion?: string | null
-  ram?: string | null
+  ram?: number | null
   occursOn: $Enums.OccursOn
   issueTitle: string
   description: string
@@ -462,7 +498,7 @@ export type ReportUpdateManyMutationInput = {
   modList?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   operatingSystem?: Prisma.StringFieldUpdateOperationsInput | string
   javaVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  ram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ram?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   occursOn?: Prisma.EnumOccursOnFieldUpdateOperationsInput | $Enums.OccursOn
   issueTitle?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
@@ -481,7 +517,7 @@ export type ReportUncheckedUpdateManyInput = {
   modList?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   operatingSystem?: Prisma.StringFieldUpdateOperationsInput | string
   javaVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  ram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ram?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   occursOn?: Prisma.EnumOccursOnFieldUpdateOperationsInput | $Enums.OccursOn
   issueTitle?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
@@ -507,6 +543,10 @@ export type ReportCountOrderByAggregateInput = {
   logContent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
+}
+
+export type ReportAvgOrderByAggregateInput = {
+  ram?: Prisma.SortOrder
 }
 
 export type ReportMaxOrderByAggregateInput = {
@@ -547,12 +587,24 @@ export type ReportMinOrderByAggregateInput = {
   expiresAt?: Prisma.SortOrder
 }
 
+export type ReportSumOrderByAggregateInput = {
+  ram?: Prisma.SortOrder
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
 
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type EnumOccursOnFieldUpdateOperationsInput = {
@@ -656,7 +708,7 @@ export type $ReportPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     modList: string | null
     operatingSystem: string
     javaVersion: string | null
-    ram: string | null
+    ram: number | null
     occursOn: $Enums.OccursOn
     issueTitle: string
     description: string
@@ -1095,7 +1147,7 @@ export interface ReportFieldRefs {
   readonly modList: Prisma.FieldRef<"Report", 'String'>
   readonly operatingSystem: Prisma.FieldRef<"Report", 'String'>
   readonly javaVersion: Prisma.FieldRef<"Report", 'String'>
-  readonly ram: Prisma.FieldRef<"Report", 'String'>
+  readonly ram: Prisma.FieldRef<"Report", 'Int'>
   readonly occursOn: Prisma.FieldRef<"Report", 'OccursOn'>
   readonly issueTitle: Prisma.FieldRef<"Report", 'String'>
   readonly description: Prisma.FieldRef<"Report", 'String'>

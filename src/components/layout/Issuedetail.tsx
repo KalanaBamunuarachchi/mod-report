@@ -10,7 +10,7 @@ const occursOnOptions = [
 ];
 
 function Issuedetail() {
-  const { form, updateField } = useReportForm();
+  const { form, updateField, errors } = useReportForm();
 
   return (
     <div className="space-y-6">
@@ -21,6 +21,7 @@ function Issuedetail() {
         options={occursOnOptions}
         onChange={(value) => updateField("occursOn", value)}
         required
+        error={errors.occursOn}
       />
 
       <Input
@@ -30,6 +31,7 @@ function Issuedetail() {
         onChange={(e) => updateField("issueTitle", e.target.value)}
         placeholder="Game crashes when opening the trading stall"
         required
+        error={errors.issueTitle}
       />
 
       <Textarea
@@ -40,6 +42,7 @@ function Issuedetail() {
         placeholder="Describe what happened, what you expected, and how to reproduce the issue."
         className="min-h-40"
         required
+        error={errors.description}
       />
     </div>
   );

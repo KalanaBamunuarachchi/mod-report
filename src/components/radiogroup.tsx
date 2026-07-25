@@ -10,9 +10,10 @@ type RadioGroupProps = {
   options: RadioOption[];
   onChange: (value: string) => void;
   required?: boolean;
+  error?: string;
 };
 
-export function RadioGroup({label, name, value, options, onChange, required = false, }: Readonly<RadioGroupProps>) {
+export function RadioGroup({ label, name, value, options, onChange, required = false, error }: Readonly<RadioGroupProps>) {
   return (
     <div>
       {label && (
@@ -38,6 +39,11 @@ export function RadioGroup({label, name, value, options, onChange, required = fa
             {option.label}
           </label>
         ))}
+        {error && (
+          <p className="mt-2 text-sm text-red-500">
+            {error}
+          </p>
+        )}
       </div>
     </div>
   );
